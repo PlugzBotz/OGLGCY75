@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>OgLegacyBot</title>
+    <meta name="theme-color" content="#170e27">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1618,27 +1619,189 @@
         }
 
     
-#gift {box-sizing:border-box;width:min(366px,92vw);max-height:90vh;padding:34px 22px 24px;text-align:center;color:#fff7eb;border:1px solid #e8ad7766;border-radius:26px;background:radial-gradient(ellipse at 50% -18%,#833f81,transparent 65%),#1c1125;box-shadow:0 24px 80px #06000999}
-#gift::backdrop {background:#08030ed9;backdrop-filter:blur(7px)}
-body:has(#gift[open]) {overflow:hidden}
-#gift .gift-logo {
-    display:block;
-    width:clamp(64px,12vh,94px);
-    aspect-ratio:1;
-    object-fit:cover;
-    margin:0 auto 14px;
-    border-radius:50%;
-    border:2px solid #ffce91;
-    box-shadow:0 0 20px #ffb76544;
+/* OG Legacy · Réveillon 2027 */
+:root {
+    --background-color:#100b1e;
+    --secondary-bg-color:#261936;
+    --tertiary-bg-color:#3a2851;
+    --text-color:#fffaf0;
+    --hint-color:#ddcee5;
+    --accent-color:#ffd891;
+    --gold:#ffdc95;
+    --rim:rgba(255,215,145,.48);
+    --champagne:linear-gradient(112deg,#edad58 0%,#ffe4a5 32%,#fff0c1 49%,#ffda88 71%,#e9ad5e 100%);
+    --evening:linear-gradient(140deg, #432155 0%,#221535 65%,#170e27 100%);
+    --glow:0 0 0 1px var(--rim),0 0 17px #e598543d;
 }
-#gift h2 {margin:10px 0 0;font:700 12px Roboto,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#ffdbb0}
-#gift p {margin:14px auto;font:400 17px/1.45 Roboto,sans-serif;text-wrap:balance}
-#gift strong {display:block;font:italic bold clamp(64px,19vw,84px)/1.08 Georgia,serif;letter-spacing:-.055em;color:#ffcb86}
-#gift small {display:block;margin:16px auto 22px;font-size:14px;color:#deccdf}
-#gift button {width:100%;border:0;border-radius:15px;color:#28122d;background:linear-gradient(110deg,#ffdfa4,#ffab79);padding:15px;font:bold 16px Roboto,sans-serif;cursor:pointer}
-@media(prefers-reduced-motion:no-preference){
-#gift[open]{animation:giftIn .36s ease-out}
-@keyframes giftIn {from{opacity:0;transform:translateY(16px) scale(.96)}}
+body {
+    background-image:linear-gradient(180deg,#270d3f94,#0e091be0),url('Fondecran.png');
+}
+body::before, #og-captcha::before, #page-loader::before, #gift::before {
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+       radial-gradient(circle at 16% 12%,#ffd789af 0 .85px,transparent 1.65px) 0 0/103px 127px,
+       radial-gradient(circle at 53% 82%,#ffecb3ac 0 .6px,transparent 1.35px) 0 0/73px 87px,
+       radial-gradient(circle at 89% 31%,#cf9affb5 0 1px,transparent 2.2px) 0 0/183px 167px,
+       radial-gradient(circle at 41% 47%,#ffd46f59 0 1px,transparent 2.7px) 0 0/239px 177px;
+}
+#og-captcha::before, #page-loader::before, #gift::before {position:absolute}
+#og-captcha {align-items:safe center}
+#og-captcha, #page-loader {
+    background:radial-gradient(ellipse at 56% -8%,#60306b 0%,transparent 55%),
+               radial-gradient(ellipse at 0% 94%,#482046 0%,transparent 48%),#100b20;
+    overflow-y:auto; box-sizing:border-box;
+}
+#og-captcha .og-captcha-card, #page-loader .loader-box, #gift {
+    box-sizing:border-box; position:relative; isolation:isolate;
+    background:radial-gradient(ellipse at 50% 0%,#53255fe6,transparent 58%),
+               linear-gradient(155deg,#241333 0%,#140d24 84%);
+    border-color:#efc888c9;
+    box-shadow:inset 0 0 0 5px #1a102667,inset 0 0 0 6px #ebbd7029,0 22px 65px #03010b9c,0 0 35px #d4934119;
+    margin-block:auto;
+}
+#page-loader .loader-box {width:min(90%,375px)}
+/* Feux d’artifice vectoriels, sans ressource externe ni interception des clics */
+.fete-sky {position:absolute;inset:0 0 auto;height:136px;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1}
+.fete-sky svg {width:clamp(98px,36%,149px);height:auto;position:absolute;top:3px;left:-3%;color:#ffd787}
+.fete-sky svg:nth-child(2) {color:#f3b4ff;left:auto;right:-2%;top:20px;width:32%}
+.fete-sky svg:nth-child(3) {left:auto;right:17%;top:-12px;width:22%;color:#ffe7a7}
+.fete-sky svg:nth-child(4) {top:65px;left:15%;width:17%;color:#e1adff}
+.fete-kicker {
+    display:flex;align-items:center;justify-content:center;gap:11px;
+    font:700 11px/1.35 Roboto,sans-serif;letter-spacing:.21em;
+    text-transform:uppercase;color:var(--gold);margin:14px auto 10px;
+}
+.fete-kicker::before,.fete-kicker::after {
+    content:"";display:inline-block;width:34px;height:1px;
+    background:linear-gradient(90deg,transparent,#f4c783)
+}
+.fete-kicker::after {transform:scaleX(-1)}
+#og-captcha .og-captcha-logo,#page-loader img,.home-logo,#page-info .contact-logo,#page-contact .contact-logo {
+    box-shadow:0 0 0 1.5px #ffdc97,0 0 0 5px #ffdb9017,0 1px 24px #f4b54557;
+}
+#og-captcha .og-captcha-dial {
+    background:radial-gradient(circle,#502667 0%,#251339 60%,#1d102c 65%,transparent 66%),
+        repeating-conic-gradient(from -.65deg,#ffe0a2 0deg 1.3deg,transparent 1.3deg 30deg),
+        #311c40;
+    border-color:#e2af6d; box-shadow:0 0 24px #af56d42b, inset 0 0 0 3px #24132f;
+}
+#og-captcha #og-captcha-arrow {color:var(--gold);text-shadow:0 0 14px #ffc04766}
+#og-captcha-arrow svg {display:block;width:1em;height:1em;filter:drop-shadow(0 0 8px #ffc04766)}
+#og-captcha #og-captcha-slider {accent-color:#ffd383}
+#og-captcha #og-captcha-verify,#gift button,.main-action-btn:not(:disabled) {
+    background:var(--champagne);color:#281331;box-shadow:inset 0 1px 0 #fff8cc,0 4px 16px #f2a34726;
+}
+#og-captcha #og-captcha-verify:active,#gift button:active {filter:brightness(.91)}
+#og-captcha #og-captcha-status {color:#ffe1cb}
+#page-loader .app-name {color:#ffedc8}
+#page-loader img {margin:0 auto}
+.progress-bar {background:var(--champagne);box-shadow:0 0 11px #ffbf78b0}
+#gift {
+    width:min(374px,92vw); max-height:90vh; max-height:90dvh; overflow-y:auto;
+    padding:29px clamp(19px,6.1vw,30px) 26px; border-width:1px;
+    text-align:center;color:#fff7eb;border-radius:26px;
+}
+#gift::backdrop {background:#080310d9;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
+#gift::before {opacity:.55;height:43%;mask-image:linear-gradient(black,transparent)}
+#gift .gift-logo {
+    display:block;width:clamp(72px,12vh,94px);aspect-ratio:1;object-fit:cover;
+    margin:0 auto 21px;border-radius:50%;border:2px solid #ffdc96;
+    box-shadow:0 0 0 5px #ffcf7424,0 0 30px #f8b74555;
+}
+#gift h2 {margin:0 0 14px;font:italic bold clamp(31px,8.7vw,39px)/1.12 Georgia,serif;color:#fff6e2;letter-spacing:-.03em}
+#gift p {margin:0 auto;font:400 clamp(16px,4.35vw,18px)/1.57 Roboto,sans-serif;text-wrap:balance;color:#f6effe}
+#gift p b {color:#ffe1a3;font-weight:700;white-space:nowrap}
+#gift strong {font-weight:700;color:#ffe1a3}
+#gift .wishes {display:block;margin:17px auto 22px;color:#ebc7fb;font:italic 17px/1.35 Georgia,serif}
+#gift button {width:100%;border:0;border-radius:15px;padding:15px;font:bold 16px Roboto,sans-serif;cursor:pointer}
+#gift button:focus-visible {outline:1px solid #ffdd99;outline-offset:3px}
+#page-home .top-marquee {
+    background:linear-gradient(90deg,#2c1639,#4a205c,#2e1441);
+    color:#ffe2a1;box-shadow:inset 0 -1px 0 var(--rim);letter-spacing:.14em;
+}
+#page-home .marquee-content span {padding-right:36px;font-weight:700}
+.marquee-content span::after {content:"✦";color:#ffcd75;margin-left:36px}
+#page-home .home-header {
+    background:linear-gradient(#351a4ecc,transparent);isolation:isolate;
+    height:clamp(78px,11.8vh,118px);padding-block:6px;
+}
+.home-logo {top:50%;height:clamp(62px,10vh,100px);width:clamp(62px,10vh,100px);object-fit:cover}
+#page-home .back-to-categories-btn,#page-home .back-to-farms-btn {
+    background:var(--evening)!important; color:var(--gold)!important;
+    box-shadow:inset 0 0 0 1px var(--rim); padding:14px 22px!important;
+    min-height:50px; font-size:clamp(14px,1.8vh,18px)!important;
+}
+.home-header .fete-sky {height:118%;margin:auto;width:min(100%,520px)}
+.home-header .fete-sky svg {top:3%;height:90%;width:auto;left:4%}
+.home-header .fete-sky svg:nth-child(2) {left:auto;right:14%;top:7%;height:70%}
+.home-header .fete-sky svg:nth-child(3) {left:auto;right:6%;top:0;height:35%}
+.home-header .fete-sky svg:nth-child(4) {top:53%;left:23%;height:41%}
+#page-home .cart-button,.filter-input-wrapper,.filter-select-wrapper {
+    background:linear-gradient(120deg,#311942ee,#1c102de8);color:var(--gold);
+    box-shadow:var(--glow);
+}
+.cart-button .cart-count {background:#ffd386;color:#281331}
+#quality-filter {background:linear-gradient(115deg,#231231ad,transparent);color:#ffe6b4}
+.filter-select-wrapper select option {background:#1b102c;color:white}
+.category-card img {box-shadow:0 0 0 1px #e8bc78a1,0 7px 25px #07021177}
+.category-card::before,.product-card::after {
+    content:"✦"; position:absolute;top:-11px;left:calc(2.5% + 15px);
+    pointer-events:none; color:#ffe3a2;font-size:21px;line-height:1;
+    text-shadow:0 0 7px #ffb743,12px 6px 6px #f386ff;z-index:1;
+}
+.product-card::after {left:8px;top:7px;font-size:16px}
+.product-card,.tarif-item,.cart-summary,.farm-list-btn,.page-header {
+    background:var(--evening);border-color:var(--rim);color:#fff7ec;
+}
+.product-card .farm,.product-details .farm,.tarifs-title,.cart-item .price,.page-header .title,
+#confirmation-summary .summary-line.total,.cart-total,.cart-summary .total {color:var(--gold)}
+.product-card .farm,.tarif-wieght,.tarif-price,.accordion-header {border-color:var(--rim)}
+#page-product .product-details {
+    background:#180e2ae8!important;border-color:var(--rim)!important;
+}
+.product-description {color:#eadff4}
+.add-to-cart-btn {background:#53246a;color:#ffdd98;border-color:var(--rim)}
+.cart-item .item-details,.product-flag,#page-info .contact-card,#page-contact .contact-card {background:#211531e8}
+#page-info .contact-card,#page-contact .contact-card,.cart-summary {box-shadow:var(--glow)}
+#notification-toast {background:#311a44f7;color:#ffe7bc;box-shadow:var(--glow)}
+.bottom-nav {background:#150c24ed;box-shadow:0 -1px 0 #ecc78050,0 -6px 18px #0f021931}
+.nav-item {color:#eddef4;background:#362049;box-shadow:0 0 0 1px #c784fc54}
+.nav-item.active {color:#281131;background:var(--champagne);box-shadow:0 0 15px #fabc583d}
+@media (prefers-reduced-motion:no-preference) {
+    #gift[open] {animation:giftIn .36s ease-out}
+    @keyframes giftIn {from{opacity:0;transform:translateY(16px) scale(.96)}}
+    .fete-sky svg {animation:firework 4.8s ease-out infinite both}
+    .fete-sky svg:nth-child(2) {animation-delay:-2.3s}
+    .fete-sky svg:nth-child(3) {animation-delay:-1.3s}
+    .fete-sky svg:nth-child(4) {animation-delay:-3.7s}
+    @keyframes firework {
+        0%,100% {opacity:.17;transform:scale(.62)}
+        12% {opacity:1;transform:scale(.91)}
+        36% {opacity:.87;transform:scale(1)}
+        75% {opacity:.26;transform:translateY(4px) scale(1.05)}
+        92% {opacity:0;transform:translateY(6px) scale(1.06)}
+        93% {opacity:0;transform:scale(.6)}
+    }
+    .category-card::before,.product-card::after {animation:glint 3.8s ease-in-out infinite}
+    .category-card:nth-child(even)::before,.product-card:nth-child(even)::after {animation-delay:-1.9s}
+    @keyframes glint {50%{transform:scale(.70) rotate(25deg);opacity:.5}}
+    .marquee-content {animation-name:festiveTicker;animation-duration:34s;animation-timing-function:linear}
+    @keyframes festiveTicker {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+}
+@media (prefers-reduced-motion:reduce) {
+    .marquee-content {animation:none}
+}
+@media (max-height:665px) {
+    #og-captcha {padding:10px 18px}
+    #og-captcha .og-captcha-card {padding:16px 18px}
+    #og-captcha .og-captcha-logo {height:53px;width:53px;margin-bottom:8px}
+    #og-captcha .og-captcha-dial {width:120px;height:120px;margin-bottom:12px}
+    #og-captcha #og-captcha-arrow {font-size:62px}
+    #og-captcha #og-captcha-slider {margin:9px 0 15px}
+    #og-captcha .fete-kicker {margin-block:8px}
+    #gift {padding-block:19px}
+    #gift .gift-logo {width:64px;margin-bottom:12px}
 }
 .sale-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 7px;font:700 15px Roboto,sans-serif}
 .sale-line .old-price{margin:0;opacity:1;color:#c7bccf}
@@ -1735,6 +1898,27 @@ body:has(#gift[open]) {overflow:hidden}
 
     <svg width="0" height="0" style="position:absolute">
         <defs>
+            <!-- Motifs de la soirée du Nouvel An. -->
+            <g id="og-rays" fill="currentColor">
+                <path d="M0 -9 Q-1 -24 0 -36 Q1.6 -21 0 -9 M4 -7 Q7 -19 13 -40 Q6 -13 4 -7 M-3 -5 Q-11 -18 -14 -27 Q-13 -21 -3 -5" />
+                <path d="M0 -44l.9 3.2L4 -40l-3.1.8L0 -36l-.8 -3.2L-4 -40l3.2-.8Z"/>
+                <circle cx="-16" cy="-31" r="1.25"/><circle cx="-18" cy="-35" r=".65"/>
+                <circle cx="13.8" cy="-43" r="1"/><circle cx="12" cy="-36" r=".65"/>
+                <circle cx="5" cy="-28" r=".7"/><circle cx="-5" cy="-24" r=".55"/>
+            </g>
+            <symbol id="og-firework" viewBox="-50 -50 100 100">
+                <use href="#og-rays" transform="rotate(0) scale(1)"/>
+                <use href="#og-rays" transform="rotate(36) scale(0.83)"/>
+                <use href="#og-rays" transform="rotate(72) scale(1)"/>
+                <use href="#og-rays" transform="rotate(108) scale(0.92)"/>
+                <use href="#og-rays" transform="rotate(144) scale(0.78)"/>
+                <use href="#og-rays" transform="rotate(180) scale(0.96)"/>
+                <use href="#og-rays" transform="rotate(216) scale(0.84)"/>
+                <use href="#og-rays" transform="rotate(252) scale(0.99)"/>
+                <use href="#og-rays" transform="rotate(288) scale(0.8)"/>
+                <use href="#og-rays" transform="rotate(324) scale(0.93)"/>
+                <circle r="1.75" fill="currentColor"/>
+            </symbol>
             <symbol id="icon-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
@@ -1829,10 +2013,19 @@ body:has(#gift[open]) {overflow:hidden}
          Contrôle visuel côté navigateur : pas une authentification serveur. -->
     <section id="og-captcha" role="dialog" aria-modal="true" aria-label="Vérification d'accès">
         <div class="og-captcha-card">
+            <div class="fete-sky" aria-hidden="true">
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+            </div>
             <img class="og-captcha-logo" src="LogoReel.jpg" alt="Logo OG Legacy">
+            <div class="fete-kicker">Cap sur 2027</div>
             <div class="og-captcha-title">🔐 Vérification d'accès</div>
             <p class="og-captcha-description">Fais tourner la flèche pour la mettre bien droite vers le haut.</p>
-            <div class="og-captcha-dial" aria-hidden="true"><span id="og-captcha-arrow">⬆</span></div>
+            <div class="og-captcha-dial" aria-hidden="true"><span id="og-captcha-arrow"><svg viewBox="0 0 96 96" fill="currentColor">
+                <path d="M43 10Q48 5 53 10L85 42Q90 47 85 52L82 55Q77 60 72 55L57 40V82Q57 88 51 88H45Q39 88 39 82V40L24 55Q19 60 14 55L11 52Q6 47 11 42Z"/>
+            </svg></span></div>
             <label for="og-captcha-slider">Tourner la flèche</label>
             <input id="og-captcha-slider" type="range" min="0" max="359" value="0" step="1">
             <button type="button" id="og-captcha-verify">Vérifier</button>
@@ -1842,7 +2035,14 @@ body:has(#gift[open]) {overflow:hidden}
 
     <div id="page-loader" class="page active">
         <div class="loader-box">
+            <div class="fete-sky" aria-hidden="true">
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+            </div>
             <img src="LogoReel.jpg" alt="Logo">
+            <div class="fete-kicker">Cap sur 2027</div>
             <div class="app-name">🍯 OG LEGACY COFFEE 🥇</div>
             <div class="loading-text">Chargement de OgLegacyBot...</div>
 
@@ -1855,19 +2055,15 @@ body:has(#gift[open]) {overflow:hidden}
 
     <div id="page-home" class="page">
         <div class="top-marquee">
-            <div class="marquee-content">
-                <span> BEST SELECTION 2025/26 🏆 </span>
-                <span>REJOINGNEZ NOS RESEAUX 📲</span>
-                <span> BEST SELECTION 2025/26 🏆 </span>
-                <span>REJOINGNEZ NOS RESEAUX 📲</span>
-                <span> BEST SELECTION 2025/26 🏆 </span>
-                <span>REJOINGNEZ NOS RESEAUX 📲</span>
-                <span> BEST SELECTION 2025/26 🏆 </span>
-                <span>REJOINGNEZ NOS RESEAUX 📲</span>
-
-            </div>
+            <div class="marquee-content" aria-hidden="true"><span>OG LEGACY COFFEE</span><span>CAP SUR 2027</span><span>BELLES FÊTES DE FIN D’ANNÉE</span><span>REJOIGNEZ NOS RÉSEAUX</span><span>OG LEGACY COFFEE</span><span>CAP SUR 2027</span><span>BELLES FÊTES DE FIN D’ANNÉE</span><span>REJOIGNEZ NOS RÉSEAUX</span><span>OG LEGACY COFFEE</span><span>CAP SUR 2027</span><span>BELLES FÊTES DE FIN D’ANNÉE</span><span>REJOIGNEZ NOS RÉSEAUX</span><span>OG LEGACY COFFEE</span><span>CAP SUR 2027</span><span>BELLES FÊTES DE FIN D’ANNÉE</span><span>REJOIGNEZ NOS RÉSEAUX</span></div>
         </div>
         <div class="home-header">
+            <div class="fete-sky" aria-hidden="true">
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+            </div>
             <img src="LogoReel.jpg" alt="Logo" class="home-logo">
             <button class="cart-button" id="home-cart-button">
                 <svg width="20" height="20">
@@ -2069,10 +2265,17 @@ body:has(#gift[open]) {overflow:hidden}
     </div>
 
     <dialog id="gift" aria-labelledby="gift-title" aria-describedby="gift-text gift-rule">
+        <div class="fete-sky" aria-hidden="true">
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+                <svg viewBox="0 0 100 100"><use href="#og-firework" width="100" height="100"/></svg>
+            </div>
         <img class="gift-logo" src="LogoReel.jpg" alt="OG Legacy">
-        <h2 id="gift-title">Ton cadeau</h2>
-        <p id="gift-text">Pour toute commande de plus de <b>200&nbsp;€</b>, on t’offre <strong>50&nbsp;€</strong> de produits.</p>
-        <small id="gift-rule">Offre non cumulable.</small>
+        <div class="fete-kicker">Cap sur 2027</div>
+        <h2 id="gift-title">Salut, ça va&nbsp;?</h2>
+        <p id="gift-text">Pour toute commande de plus de <b>100&nbsp;€</b>, on t’offre <strong>un paquet de feuilles et un briquet</strong>.</p>
+        <small class="wishes" id="gift-rule">Belles fêtes de fin d’année&nbsp;!</small>
         <form method="dialog"><button>Découvrir la boutique</button></form>
     </dialog>
     <div id="notification-toast"></div>
