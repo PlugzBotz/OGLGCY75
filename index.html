@@ -1803,6 +1803,70 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
     #gift {padding-block:19px}
     #gift .gift-logo {width:64px;margin-bottom:12px}
 }
+/* Accès direct aux offres Frozen sur l'accueil */
+#frozen-offer[hidden] {display:none}
+#frozen-offer {
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    position:relative;isolation:isolate;overflow:hidden;cursor:pointer;
+    width:100%;margin:7px 0 2px;padding:15px clamp(13px,4vw,24px);
+    border:1px solid #e8ba79;border-radius:16px;text-align:left;
+    color:#fff9ed;font-family:inherit;line-height:1.3;
+    background:radial-gradient(ellipse at 96% 103%,#c05a66,transparent 52%),
+               linear-gradient(108deg,#251134 2%,#482058 68%,#5f2966);
+    box-shadow:inset 0 0 0 4px #ffdc9510,0 5px 18px #12032468;
+}
+#frozen-offer:not([hidden]) + .filter-select-wrapper {margin-top:0}
+#frozen-offer:focus-visible {outline:2px solid #fff3be;outline-offset:3px}
+#frozen-offer:active {filter:brightness(.91)}
+.frozen-copy {display:grid;gap:5px;min-width:0}
+.frozen-kicker {
+    font-size:clamp(10px,2.6vw,12px);font-weight:700;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--gold);
+}
+.frozen-copy strong {
+    font:italic bold clamp(20px,5.6vw,28px)/1.08 Georgia,serif;
+    letter-spacing:-.025em;text-shadow:0 2px 6px #2511348c;
+}
+.frozen-date {font-size:clamp(12px,3.22vw,15px);color:#fff3ff}
+.frozen-date time {color:#ffe09f;font-weight:700;white-space:nowrap}
+.frozen-island {
+    position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:auto;
+    pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 38%);
+}
+.frozen-arrow {
+    flex:none;width:34px;height:34px;border-radius:50%;
+    background:var(--champagne);color:#30143e;
+    box-shadow:0 0 0 4px #36113952,0 1px 9px #39113376;
+}
+@media (max-width:374px) {
+    #frozen-offer {padding:13px 10px 13px 13px}
+    .frozen-island {right:-7px;height:91%;mask-image:linear-gradient(90deg,transparent 34%,#000 55%)}
+    .frozen-arrow {width:29px;height:29px}
+    .frozen-kicker {letter-spacing:.08em}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .frozen-stars {animation:tropicalGlow 2.6s ease-in-out infinite}
+    @keyframes tropicalGlow {50%{opacity:.38}}
+    .frozen-arrow {transition:transform .2s ease}
+    #frozen-offer:hover .frozen-arrow {transform:translateX(3px)}
+}
+/* Ces styles ne s'appliquent qu'à l'ouverture via le raccourci. */
+.product-details .tarifs-title.frozen-heading {
+    margin:0 0 14px;padding:0;border:0;text-align:center;
+    font:italic bold clamp(17px,5.1vw,20px)/1.2 Georgia,serif;color:var(--gold);text-wrap:balance;
+}
+.frozen-prices.tarifs-grid-container {width:100%;gap:8px;margin-bottom:20px}
+.frozen-prices .tarif-item {
+    width:100%;box-sizing:border-box;flex-direction:row;gap:8px;
+    margin:0;padding:10px;border-width:1px;border-radius:13px;
+}
+.frozen-prices .box-tarif {flex:1;min-width:0;align-items:center;gap:4px;padding:0;flex-direction:row}
+.frozen-prices .tarif-wieght,.frozen-prices .tarif-price {border:0;padding:0;font:700 15px Roboto,sans-serif}
+.frozen-prices .tarif-price {flex:1}
+.frozen-prices .sale-line {gap:3px 7px}
+.frozen-prices .sale-line em {display:none}
+.frozen-prices .old-price {font-size:12px}
+.frozen-prices .add-to-cart-btn {width:40px;height:40px;flex:none}
 .sale-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 7px;font:700 15px Roboto,sans-serif}
 .sale-line .old-price{margin:0;opacity:1;color:#c7bccf}
 .sale-line .current-price{color:#ffcb86}
@@ -2080,6 +2144,37 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
                 </svg>
                 <input type="text" id="search-filter" placeholder="Rechercher un produit...">
             </div>
+            <button type="button" id="frozen-offer" aria-controls="page-product" data-product-id="Tropical Hashish" hidden>
+                <svg class="frozen-island" viewBox="0 0 164 104" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="tropical-sunset" x2="0" y2="1">
+                            <stop stop-color="#fff3aa"/>
+                            <stop offset="1" stop-color="#ff8466"/>
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#tropical-sunset)" d="M56 79a44 44 0 1 1 88 0Z"/>
+                    <path fill="#ffa18c" d="M50 82h110l-83 2zm19 5h66l-34 2zm12 5h41l-20 1z"/>
+                    <g fill="#2b1139">
+                        <path d="M0 104Q32 96 53 99Q74 92 103 96Q130 91 164 78V104Z"/>
+                        <path d="M92 99Q78 69 91 35Q82 72 101 99Z"/>
+                        <path d="M90 37Q64 18 51 46L60 42L64 36L64 41L72 38L76 33L76 37Z
+                                 M90 37Q64 36 62 62L69 54L70 48L72 51L78 46L79 42L80 46Z
+                                 M90 37Q70 14 95 5L89 14L85 15L88 18L86 24Z
+                                 M90 37Q94 11 122 22L112 24L106 22L108 25L103 27L98 26L100 29Z
+                                 M90 37Q116 23 125 46L116 41L112 36L113 41L107 39L101 35L102 39Z
+                                 M90 37Q111 42 105 63L101 54L102 49L99 52L97 46Z"/>
+                    </g>
+                    <path class="frozen-stars" fill="#ffefb5" d="M54 9l1.5 6L62 17l-6.5 1.5L54 25l-1.5-6.5L46 17l6.5-2ZM138 16l1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM36 47l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+                </svg>
+                <span class="frozen-copy">
+                    <span class="frozen-kicker">Réveillon sous les tropiques</span>
+                    <strong>Frozen Tropical Hashish</strong>
+                    <span class="frozen-date">En promo jusqu’au <time datetime="2026-12-31">31 décembre inclus</time></span>
+                </span>
+                <svg class="frozen-arrow" viewBox="0 0 34 34" aria-hidden="true">
+                    <path d="M9 17h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
             <div class="filter-select-wrapper">
                 <svg width="20" height="20">
                     <use href="#icon-quality" />

@@ -244,6 +244,41 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategDouble.png", // Ton image de catégorie Weed
 
       products: [
+          {
+          id: "XPress Lemon Barado🍋✨",
+          flag: "🇲🇦",
+          name: "XPress Lemon Barado🍋✨",
+          farm: "Hkushcoffee 2k27👑",
+          promoEligible: true,
+          type: "Royal Static Premium 👑🧤",
+          image: "ProductXPL.jpg",
+          video: "VideoXPL.mp4",
+          description:   "Royal Static Premium 👑🧤 \n Non curée ⚠️",
+          tarifs: [
+            { weight: "5G", price: 90.0 },
+            { weight: "10G", price: 170.0 },
+            { weight: "20G", price: 320.0 },
+            { weight: "50G", price: 650.0 },
+            { weight: "100G", price: 1250.0},
+          ],
+        },
+         {
+          id: "Cayenne Sherbet⛽️🍦",
+          flag: "🇲🇦",
+          name: "Cayenne Sherbet⛽️🍦",
+          farm: "Hkushcoffee 2k27👑",
+          promoEligible: true,
+          type: "Royal Static Premium 👑🧤",
+          image: "ProductCYS.jpg",
+          video: "VideoCYS.mp4",
+          description:   "Royal Static Premium 👑🧤 \n Non curée ⚠️",
+          tarifs: [
+            { weight: "5G", oldPrice: 80, price: 70 },
+            { weight: "10G", oldPrice: 150, price: 130 },
+            { weight: "25G", oldPrice: 400, price: 280 },
+            { weight: "50G", oldPrice: 650, price: 500 },
+          ],
+        },
        /*  {
           id: "Slapz 💥⛽️",
           flag: "🇲🇦",
@@ -409,6 +444,61 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategFrozen.png", // Ton image de catégorie Weed
 
       products: [
+         {
+          id: "Chocolate",
+          flag: "🇲🇦",
+          name: "Chocolate 🍫",
+          farm: "EARTH WOLF 🐺",
+          packCBD: "Frozen",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductFR.png",
+          video: "VideoTH.mp4",
+          description:
+            "🍫❄️ CHOCOLATE ❄️🍫\n\n🐺 EARTH WOLF 🇲🇦\n\nUne référence de la collection Frozen à l’univers gourmand, inspirée de la richesse du cacao et de la douceur des desserts chocolatés. Une identité qui évoque le chocolat noir, les noisettes torréfiées et la rondeur du praliné. 🍫🌰\n\n👃 Univers aromatique\n\n🍫 Chocolat noir intense\n🌰 Noisettes grillées\n☕ Notes de café torréfié\n🍦 Douceur vanillée\n🪵 Nuances boisées et terreuses\n\n❄️ Informations produit\n\n🐺 Farm : EARTH WOLF\n🇲🇦 Origine : Maroc\n🧊 Collection : Frozen\n\n✨ Une inspiration chocolatée entre gourmandise, douceur et caractère, qui rappelle les créations d’un artisan chocolatier. 🍫🐺❄️",
+          tarifs: [
+            { weight: "50G", oldPrice: 450, price: 300 },
+            { weight: "100G", oldPrice: 850, price: 500 },
+            { weight: "200G", oldPrice: 1550, price: 900 },
+          ],
+        },
+        {
+          id: "Tropical Hashish",
+          flag: "🇲🇦",
+          name: "Tropical Hashish 🌴",
+          farm: "EARTH WOLF 🐺",
+          packCBD: "Frozen",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductTH.png",
+          video: "VideoTH.mp4",
+          description:
+            "🌴❄️ TROPICAL HASHISH ❄️🌴\n\n🐺 EARTH WOLF 🇲🇦\n\nUne référence de la gamme Frozen à l’univers tropical, inspirée des fruits exotiques et des saveurs estivales. Une identité aromatique qui évoque les îles et la douceur des fruits mûrs. 🏝️🍹\n\n👃 Univers aromatique\n\n🥭 Mangue tropicale\n🍍 Ananas sucré\n🍑 Fruits jaunes\n🍋 Fraîcheur citronnée\n🌿 Nuances végétales\n\n❄️ Informations produit\n\n🐺 Farm : EARTH WOLF\n🇲🇦 Origine : Maroc\n🧊 Collection : Frozen\n\n🌴 Une identité exotique et fruitée aux couleurs des tropiques. 🥭🍍☀️",
+          tarifs: [
+            { weight: "50G", oldPrice: 450, price: 300 },
+            { weight: "100G", oldPrice: 850, price: 500 },
+            { weight: "200G", oldPrice: 1550, price: 900 },
+          ],
+        },
+        {
+          id: "Le grappe fruit",
+          flag: "🇲🇦",
+          name: "Le grappe fruit 🍹",
+          farm: "HKUSHCOFFEE ☕",
+          packCBD: "Frozen",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductLGF.jpg",
+          video: "VideoLGF.mp4",
+          description:
+            "🍹❄️ LE GRAPPE FRUIT ❄️🍹\n\n☕ HKUSHCOFFEE 🇲🇦\n\n⚠️ ATTENTION : TEXTURE ENCORE GLACY, AFFINAGE NON TERMINÉ ⚠️\n\nUne référence Frozen inspirée de la fraîcheur des agrumes et du caractère acidulé du pamplemousse rose. Un univers fruité qui rappelle les cocktails d’agrumes frais. 🍊🍋\n\n👃 Univers aromatique\n\n🍊 Pamplemousse rose\n🍋 Zeste de citron\n🍬 Douceur fruitée\n🌸 Nuances florales\n🌿 Fond végétal\n\n❄️ Informations produit\n\n☕ Farm : HKUSHCOFFEE\n🇲🇦 Origine : Maroc\n🧊 Collection : Frozen\n🔍 État actuel : Glacy\n⏳ Affinage en cours\n\n⚠️ La texture du produit est susceptible d’évoluer, son affinage n’étant pas encore entièrement terminé. 🍹❄️",
+          tarifs: [
+            { weight: "5G", price: 60 },
+            { weight: "10G", price: 110 },
+              { weight: "20G", price: 210.0 },
+              { weight: "50G", price: 450.0 },
+          ],
+        },
         {
           id: "Permanant maker🍬🇺🇸",
           flag: "🇲🇦",
@@ -928,6 +1018,34 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("farm-filter").parentElement;
   // --- FIN NOUVEAUX SÉLECTEURS ---
 
+  // Seul le raccourci expire. Les tarifs restent ceux du catalogue.
+  const frozenOffer = document.getElementById("frozen-offer");
+  const frozenEnd = Date.parse("2027-01-01T00:00:00+01:00"); // Minuit à Paris
+
+  function refreshFrozenOffer() {
+    if (!frozenOffer) return;
+    const product = getProductById(frozenOffer.dataset.productId);
+    const expired = Date.now() >= frozenEnd;
+    frozenOffer.hidden = currentView !== "categories" || expired ||
+      product?.type !== "FROZEN" || !product.tarifs?.some(salePrice);
+    if (expired) {
+      const heading = document.querySelector(".frozen-heading");
+      if (heading) heading.textContent = "Tarifs disponibles";
+    }
+  }
+
+  if (frozenOffer) {
+    frozenOffer.addEventListener("click", () => {
+      refreshFrozenOffer();
+      if (!frozenOffer.hidden) renderProductPage(frozenOffer.dataset.productId, true);
+    });
+    document.addEventListener("visibilitychange", refreshFrozenOffer);
+    const remaining = frozenEnd - Date.now();
+    if (remaining > 0 && remaining <= 2147483647) {
+      setTimeout(refreshFrozenOffer, remaining);
+    }
+  }
+
   // --- HELPER : TROUVER UN PRODUIT PAR SON ID ---
   function getProductById(productId) {
     for (const category of appData) {
@@ -994,6 +1112,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderHomePage() {
     // Toujours afficher le conteneur principal des filtres
     filterContainer.style.display = "flex";
+    refreshFrozenOffer();
 
     // On enlève les anciens boutons "retour"
     const existingBackBtnCat = filterContainer.querySelector(
@@ -1415,7 +1534,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Affiche la page de détail d'un produit
-  function renderProductPage(productId) {
+  function renderProductPage(productId, pricesFirst = false) {
     const product = getProductById(productId);
     if (!product) return;
 
@@ -1546,7 +1665,23 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="tarifs-grid-container">${tarifsHTML}</div>
         `;
 
+    // Le raccourci montre les vrais tarifs de la fiche avant les médias.
+    if (pricesFirst) {
+      const heading = detailsContainer.querySelector(".tarifs-title");
+      const grid = detailsContainer.querySelector(".tarifs-grid-container");
+      heading.textContent = "Promos jusqu’au " + frozenOffer.querySelector("time").textContent;
+      heading.classList.add("frozen-heading");
+      grid.classList.add("frozen-prices");
+      detailsContainer.prepend(heading, grid);
+    }
+
     showPage("page-product");
+    if (pricesFirst) {
+      const title = document.getElementById("product-page-title");
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
 
     // Réattache les événements (pour les variantes de couleurs)
     if (product.jars && product.jars.length > 0) {
