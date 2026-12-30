@@ -1871,7 +1871,382 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
 .sale-line .old-price{margin:0;opacity:1;color:#c7bccf}
 .sale-line .current-price{color:#ffcb86}
 .sale-line em{font:700 10px Roboto,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#ffcb86;color:#28122d;padding:3px 6px;border-radius:6px}
-</style>
+/* Offres du réveillon · couleurs de la boutique */
+:root {
+    --offer-gold: var(--gold);
+    --offer-foil: var(--champagne);
+    --offer-ink: #1c102c;
+    --offer-panel: var(--evening);
+    --ice-glow: #226790;
+    --offer-ui: -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    --offer-serif: var(--oc-serif, Georgia, "Times New Roman", serif);
+    --offer-border: 1px solid #ffdc914f;
+    --ice-foil: linear-gradient(115deg,#e1faff,#a7ebfc 55%,#84ccf4);
+}
+#promo31-tools[hidden] {display: none}
+#promo31-tools:not([hidden]) {display: grid; gap: 10px}
+#promo31-tools:not([hidden]) + .filter-input-wrapper {margin-top: 0}
+#promo31-back {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    cursor: pointer;
+    gap: 9px;
+    background: transparent;
+    border: 0;
+    color: var(--offer-gold);
+    font: bold clamp(21px, 5.7vw, 29px)/1.1 var(--offer-serif);
+    padding: 6px 0;
+    text-align: left;
+    min-height: 44px;
+}
+#promo31-back small {margin-left: auto; font: 500 12px/1.3 var(--offer-ui); color: #fff3e7}
+#promo31-back svg {flex-shrink: 0}
+#promo31-tabs {display: flex; flex-wrap: wrap; gap: 6px}
+#promo31-tabs button {
+    flex: 1 0 auto;
+    cursor: pointer;
+    min-height: 40px;
+    padding: 9px 5px;
+    background: var(--offer-panel);
+    border: var(--offer-border);
+    border-radius: 12px;
+    font: 700 clamp(11px,3.2vw,14px)/1.25 var(--offer-ui);
+    color: #fff6e2;
+}
+#promo31-tabs button[aria-pressed="true"] {background: var(--offer-foil); color: var(--offer-ink)}
+#promo31-tabs button:disabled {opacity: .6; cursor: default}
+#page-home .filters:has(#promo31-tools:not([hidden])),
+#page-home .product-grid:has(.promo31-product) {
+    box-sizing: border-box;
+    width: min(100%, 700px);
+    margin: 0 auto;
+    gap: 12px;
+}
+.product-card.promo31-product {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    cursor: pointer;
+    min-width: 0;
+    padding: 0;
+    color: #fff6e5;
+    font-family: var(--offer-ui);
+}
+.promo31-product img {display: block; height: clamp(110px, 33vw, 187px); object-fit: cover}
+.promo31-product .info {flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 11px 9px}
+.promo31-product .promo31-family {
+    font: 700 11px/1.25 var(--offer-ui);
+    text-transform: uppercase;
+    color: var(--offer-gold);
+    letter-spacing: .13em;
+}
+.promo31-product .info .name {
+    color: #fff5e0;
+    font: 700 clamp(15px,4.2vw,19px)/1.2 var(--offer-serif);
+    min-height: 2.4em;
+    height: auto;
+    overflow-wrap: anywhere;
+}
+.promo31-product .info .farm {margin: auto 0 0; overflow-wrap: anywhere; padding: 3px 0 7px; color: #e4e6f0}
+.promo31-product .info .price {margin: 0; text-align: center}
+.product-card .sale-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px 7px;
+    flex-wrap: wrap;
+    font: 700 clamp(13px,3.6vw,16px)/1.25 var(--offer-ui);
+}
+.product-card .sale-line .old-price {margin: 0; color: #f0e2d4; opacity: .8; font-size: .85em}
+.product-card .sale-line .current-price {color: var(--offer-gold)}
+.product-card .sale-line em {
+    padding: 4px 6px;
+    font: 700 10px/1.2 var(--offer-ui);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    background: var(--offer-foil);
+    color: var(--offer-ink);
+    border-radius: 6px;
+}
+.promo31-product .sale-line em {flex-basis: 100%; margin-bottom: 3px}
+.new-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 7px;
+    background: var(--offer-foil);
+    color: var(--offer-ink);
+    border: 1px solid #fff3c6;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px #0005;
+    font: 800 10px/1 var(--offer-ui);
+    letter-spacing: .1em;
+    pointer-events: none;
+    text-shadow: none;
+}
+.new-badge::before {
+    content: "";
+    width: 9px;
+    height: 10px;
+    background: currentColor;
+    clip-path: polygon(50% 0,65% 36%,100% 50%,65% 64%,50% 100%,35% 64%,0 50%,35% 36%);
+}
+.product-card .new-badge {position: absolute; z-index: 2; left: 8px; top: 8px}
+.product-card:has(.new-badge)::after {display: none}
+.product-card:not(:has(img)) .new-badge {position: static; align-self: flex-start; margin: 8px 0 0 8px}
+#product-page-title .new-badge {margin-left: 7px; vertical-align: middle}
+#product-page-title:has(.new-badge) {text-align: center; overflow-wrap: anywhere}
+#promo31-tools button:focus-visible, .promo31-product:focus-visible, .frozen-card:focus-visible,
+.frozen-form button:focus-visible {outline: 2px solid var(--offer-gold); outline-offset: 3px}
+
+/* Offre Frozen sur l'accueil. Les facettes et le flocon sont intégrés dans la page. */
+.category-card.frozen-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 87% 14%, var(--ice-glow), transparent 54%), var(--offer-panel);
+    border: 1px solid #9edff2b3;
+    border-radius: 19px;
+    box-shadow: inset 0 1px 0 #ffffff20, 0 7px 18px #0005;
+    cursor: pointer;
+    text-align: left;
+    color: #fff7ea;
+    padding: clamp(15px, 4vw, 23px) clamp(16px, 5vw, 27px);
+    font-family: var(--offer-ui);
+    touch-action: manipulation;
+}
+.category-card.frozen-card::before {content: none}
+.pack-pattern {
+    position: absolute;
+    top: -12%;
+    right: -3%;
+    width: min(78%, 350px);
+    height: auto;
+    opacity: .2;
+    color: #baeeff;
+    pointer-events: none;
+    z-index: -2;
+}
+.frozen-card .discovery-art {
+    position: absolute;
+    top: 4%;
+    right: 3%;
+    width: min(32%, 126px);
+    height: auto;
+    z-index: -1;
+    filter: drop-shadow(0 6px 9px #080f2780);
+    pointer-events: none;
+}
+.frozen-label {display: flex; align-items: center; gap: 7px; text-transform: uppercase; color: var(--offer-gold); font: 700 11px/1.2 var(--offer-ui); letter-spacing: .1em}
+.frozen-label [data-pack-weight] {text-transform: none; font-size: 13px; letter-spacing: .04em}
+.frozen-name {margin: 12px 0 6px; font: bold clamp(26px,7.4vw,40px)/1 var(--offer-serif); letter-spacing: -.045em; text-shadow: 0 2px 7px #03162388}
+.frozen-name em {color: #b6f1ff}
+.discovery-caption {font: 500 clamp(13px,3.6vw,16px)/1.3 var(--offer-ui); color: #edfaff}
+.frozen-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding-top: 12px;
+    margin-top: 15px;
+    border-top: 1px solid #dcf4ff42;
+}
+.frozen-footer strong {font: 700 clamp(23px,6.6vw,31px)/1 var(--offer-ui); color: var(--offer-gold); letter-spacing: -.04em}
+.frozen-footer > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ice-foil);
+    color: #09243c;
+    padding: 10px 13px;
+    border-radius: 99px;
+    font: 700 clamp(12px,3.3vw,15px)/1.2 var(--offer-ui);
+    box-shadow: inset 0 1px 0 #fff8, 0 3px 10px #0004;
+}
+.frozen-footer svg {flex-shrink: 0}
+.frozen-card:active {transform: scale(.99)}
+
+/* Centrage entre l'en-tête et le menu. Le formulaire grandit avec ses sélections. */
+body:has(#page-product.active .pack-open) {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+#page-product.active:has(.pack-open) {flex: 1 0 auto; min-height: 0}
+#page-product:has(.pack-open) .page-header {padding: 5px 9px}
+#page-product:has(.pack-open) .page-header button {min-width: 44px; min-height: 44px}
+#page-product:has(.pack-open) .page-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    padding: clamp(12px, 2vh, 24px) clamp(10px, 3.5vw, 22px);
+}
+#page-product.active:has(.pack-open) ~ .bottom-nav {
+    position: sticky;
+    flex-shrink: 0;
+    padding-bottom: calc(9px + var(--oc-safe, env(safe-area-inset-bottom, 0px)));
+}
+#page-product:has(.pack-open) .product-video {display: none}
+#page-product .product-details.pack-open {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 590px;
+    flex: none;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden;
+    border: 1px solid #ace9ff80 !important;
+    border-radius: 21px !important;
+    background: var(--offer-ink) !important;
+    box-shadow: inset 0 1px 0 #fff1, 0 10px 30px #0004;
+}
+.frozen-form, .frozen-form * {box-sizing: border-box}
+.frozen-form {--inset: clamp(12px, 3.7vw, 20px); width: 100%; padding: 0 var(--inset) var(--inset); font: 400 14px/1.4 var(--offer-ui); color: #fff8ec}
+.pack-overview, .pack-heading, .pack-submit {display: flex; align-items: center; gap: 10px}
+.pack-overview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 calc(-1 * var(--inset));
+    padding: 16px var(--inset);
+    justify-content: space-between;
+    background: radial-gradient(ellipse at 94% 30%, var(--ice-glow), transparent 72%), var(--offer-panel);
+    border-bottom: 1px solid #b8ebff38;
+}
+.pack-overview strong {font: 700 clamp(19px,5.1vw,25px)/1.15 var(--offer-serif)}
+.pack-overview small {display: block; color: #d3ecf7; margin-top: 4px; font-size: 13px}
+.pack-overview b {color: var(--offer-gold); font-size: clamp(25px,7vw,34px); letter-spacing: -.04em; white-space: nowrap}
+.pack-heading {flex-wrap: wrap; justify-content: space-between; margin: 17px 0 9px}
+.pack-heading h2 {margin: 0; font-size: clamp(16px,4.55vw,20px); letter-spacing: -.035em; line-height: 1.25}
+.pack-heading output {font-size: 14px; color: #b9efff; font-weight: 700; font-variant-numeric: tabular-nums}
+#frozen-help, .frozen-form .pack-status {margin: 8px 0 13px; font-size: 13px; color: #dfebf7}
+#frozen-progress {display: flex; gap: 5px}
+#frozen-progress span {flex: 1; height: 4px; background: #e4faff29; border-radius: 4px}
+#frozen-progress .chosen {background: #abe9ff; box-shadow: 0 0 7px #abe9ff3a}
+#frozen-portions {display: grid; gap: 10px}
+.frozen-portion {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    color: #f6fdff;
+    background: var(--offer-panel);
+    border: 1px solid #abe9ff54;
+    border-radius: 15px;
+    cursor: pointer;
+}
+.frozen-portion:focus-within {outline: 2px solid #afe6ff; outline-offset: 1px}
+.portion-no {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #b4eaff1f;
+    font-weight: 700;
+    color: #b9edff;
+}
+.frozen-portion.filled {border-color: #9cdeffbd; background: linear-gradient(115deg,#66cbfb27,#66cbfb10),var(--offer-panel)}
+.filled .portion-no {background: var(--ice-foil); color: #05293f}
+.portion-content {min-width: 0}
+.portion-content small {display: block; font-size: 13px; color: #b2e9ff; margin-bottom: 3px; overflow-wrap: anywhere}
+.frozen-portion select {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: 700 16px/1.35 var(--offer-ui);
+    outline: none;
+    border: none;
+    border-radius: 0;
+    text-overflow: ellipsis;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+.frozen-portion select:invalid {color: #e2edf7; font-weight: 400}
+.frozen-portion option, .frozen-portion optgroup {background: var(--offer-ink); color: #fdfbfa}
+.frozen-portion > svg {pointer-events: none; color: #b9edff}
+.frozen-form .pack-status {margin: 15px 0 11px; text-align: center}
+.frozen-form .pack-status.complete {font-weight: 700; color: #b9efff}
+.frozen-form .pack-status.complete::before {content: "✓ "}
+.frozen-form .pack-submit {
+    width: 100%;
+    min-height: 50px;
+    margin: 0;
+    padding: 14px 7px;
+    border: 0;
+    justify-content: center;
+    border-radius: 14px;
+    font: 700 clamp(14px,4vw,16px)/1.25 var(--offer-ui);
+    background: var(--ice-foil);
+    color: #07263e;
+    box-shadow: inset 0 1px 0 #fff8, 0 5px 14px #0003;
+}
+.frozen-form .pack-submit:disabled {background: #c8efff25; color: #dae6ee; box-shadow: none; cursor: not-allowed; opacity: 1}
+.pack-submit span {border-left: 1px solid #43617d77; padding-left: 10px; white-space: nowrap}
+.cart-item.pack-item {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin: 12px 0;
+    font-family: var(--offer-ui);
+    color: #fff6e6;
+    border: 1px solid #92def58c;
+    border-radius: 17px;
+    background: radial-gradient(ellipse at 95% 0%, #54b9ef23, transparent 70%), var(--offer-panel);
+}
+.pack-item header {display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere}
+.pack-item header strong {font: 700 20px/1.25 var(--offer-serif)}
+.pack-item header small, .pack-item > small {color: #e1eef8}
+.pack-item > strong {color: var(--offer-gold); font-size: 19px; justify-self: end}
+.pack-item .quantity-selector {justify-self: end; background: #b4eaff1f}
+.pack-item .quantity-btn {min-width: 44px; min-height: 44px}
+.pack-detail {grid-column: 1 / -1; border-top: 1px solid #b5ebff4a; padding-top: 11px; font-size: 13px}
+.pack-detail b {color: #b9efff}
+.pack-detail p {margin: 6px 0 0; line-height: 1.35; overflow-wrap: anywhere}
+@media (max-height: 839px) {
+    #page-product.active:has(.pack-open) ~ .bottom-nav {position: static}
+}
+@media (max-width: 370px) {
+    .frozen-footer > span {padding: 10px; gap: 6px}
+    .frozen-portion {gap: 8px; padding: 10px}
+    .frozen-form .pack-submit {gap: 6px}
+    .promo31-product .info {padding: 9px 6px}
+    #promo31-tabs {gap: 4px}
+}
+@media (prefers-reduced-motion: no-preference) {
+    .frozen-card .discovery-art, .frozen-footer svg {transition: transform .3s ease}
+    .frozen-card:is(:hover, :focus-visible) .discovery-art {transform: translateY(-2px) rotate(10deg)}
+    .frozen-card:is(:hover, :focus-visible) .frozen-footer svg {transform: translateX(2px)}
+    .frozen-card .glint {animation: iceGlint 3s ease-in-out infinite}
+    .frozen-form {animation: packIn .25s ease-out}
+    #frozen-progress span, .frozen-portion {transition: background-color .18s, border-color .18s, box-shadow .18s}
+    @keyframes packIn {from {opacity: 0; transform: translateY(12px) scale(.98)}}
+    @keyframes iceGlint {0%, 100% {opacity: .32} 45% {opacity: 1}}
+}
+
+#page-home .frozen-card {width: 95%; justify-self: center}
+.product-card:has(.new-badge) .info .name {height: auto; min-height: 2.45em; overflow-wrap: anywhere}
+    </style>
 </head>
 
 <body>
@@ -1992,6 +2367,18 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </symbol>
+            <path id="spark" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10" fill="#fff3ba"/>
+            <symbol id="pack-arrow" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor"
+                      stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="ice-lines" viewBox="0 0 180 136">
+                <g fill="none" stroke="currentColor" stroke-width=".75" transform="translate(145 24) rotate(13)">
+                    <path d="M0-83L72-42L72 42L0 83L-72 42L-72-42ZM0-60L52-30L52 30L0 60L-52 30L-52-30Z"/>
+                    <path d="M-72-42L-52 30L0 83L52 30L72-42M-72 42L0 60L72 42M-72 42L-52-30M-72 42L-52 30M0 60V83"/>
+                    <path d="M-99-57L-72 42L0 114L72 42L99-57M-99-57V57L0 114M-99 57L-72 42L-20 99" opacity=".6"/>
+                </g>
             </symbol>
             <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -2138,13 +2525,24 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
         </div>
 
         <div class="filters">
+            <div id="promo31-tools" hidden>
+                <button type="button" id="promo31-back" aria-label="Retour aux catégories">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12H4m7-7-7 7 7 7"/>
+                    </svg>
+                    <span>Promos du 31</span>
+                    <small>31 déc. inclus</small>
+                </button>
+                <div id="promo31-tabs" role="group" aria-label="Filtrer les promotions"></div>
+            </div>
             <div class="filter-input-wrapper" style="display:none ;">
                 <svg width="20" height="20">
                     <use href="#icon-search" />
                 </svg>
                 <input type="text" id="search-filter" placeholder="Rechercher un produit...">
             </div>
-            <button type="button" id="frozen-offer" aria-controls="page-product" data-product-id="Tropical Hashish" hidden>
+            <button type="button" id="frozen-offer" hidden aria-controls="product-list">
                 <svg class="frozen-island" viewBox="0 0 164 104" aria-hidden="true">
                     <defs>
                         <linearGradient id="tropical-sunset" x2="0" y2="1">
@@ -2167,9 +2565,9 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
                     <path class="frozen-stars" fill="#ffefb5" d="M54 9l1.5 6L62 17l-6.5 1.5L54 25l-1.5-6.5L46 17l6.5-2ZM138 16l1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM36 47l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
                 </svg>
                 <span class="frozen-copy">
-                    <span class="frozen-kicker">Réveillon sous les tropiques</span>
-                    <strong>Frozen Tropical Hashish</strong>
-                    <span class="frozen-date">En promo jusqu’au <time datetime="2026-12-31">31 décembre inclus</time></span>
+                    <span class="frozen-kicker">La sélection du réveillon</span>
+                    <strong>Les promos du 31</strong>
+                    <span class="frozen-date">Profites-en jusqu’au <time datetime="2026-12-31">31 décembre inclus</time></span>
                 </span>
                 <svg class="frozen-arrow" viewBox="0 0 34 34" aria-hidden="true">
                     <path d="M9 17h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2192,11 +2590,98 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
         </div>
     </div>
 
+    <template id="promo31-info">
+        <span class="info">
+            <span class="promo31-family"></span>
+            <span class="name"></span>
+            <span class="farm"></span>
+            <span class="price"></span>
+        </span>
+    </template>
+
+
+    <template id="frozen-card">
+        <button type="button" class="category-card frozen-card" aria-controls="page-product">
+            <svg class="pack-pattern" viewBox="0 0 180 136" aria-hidden="true"><use href="#ice-lines"/></svg>
+            <span class="frozen-label"><span data-pack-weight></span> <span aria-hidden="true">✦</span> À composer</span>
+            <span class="frozen-name">Offre <em>Frozen</em></span>
+            <span class="discovery-caption"></span>
+            <span class="frozen-footer">
+                <strong data-pack-price></strong>
+                <span>Composer mon pack
+                    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#pack-arrow"/></svg>
+                </span>
+            </span>
+            <svg class="discovery-art" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                    <linearGradient id="ice-light" x1="0" x2="1" y1="0" y2=".6">
+                        <stop stop-color="#57b9ff"/><stop offset=".45" stop-color="#f8ffff"/>
+                        <stop offset=".68" stop-color="#93f3ff"/><stop offset="1" stop-color="#5ca3f9"/>
+                    </linearGradient>
+                    <g id="ice-ray" stroke-linejoin="round" stroke="#ddffff" stroke-width=".7">
+                        <path d="M50 49L47 36L36 27L36 22L47 29L46 17L50 7L54 17L53 29L64 22L64 27L53 36Z" fill="url(#ice-light)"/>
+                        <path d="M50 47V9L54 17L53 29L50 33L53 36Z" fill="#309fe9" stroke="none"/>
+                    </g>
+                </defs>
+                <g transform="rotate(13 50 50)">
+                    <use href="#ice-ray"/><use href="#ice-ray" transform="rotate(60 50 50)"/>
+                    <use href="#ice-ray" transform="rotate(120 50 50)"/><use href="#ice-ray" transform="rotate(180 50 50)"/>
+                    <use href="#ice-ray" transform="rotate(240 50 50)"/><use href="#ice-ray" transform="rotate(300 50 50)"/>
+                    <path d="M50 33L65 41V59L50 67L35 59V41Z" fill="url(#ice-light)" stroke="#d8fbff"/>
+                    <path d="M50 38L60 44L50 50L40 44Z" fill="#fff"/>
+                    <path d="M50 50L60 44V56L50 62Z" fill="#48a3ef"/>
+                </g>
+                <use class="glint late" href="#spark" transform="translate(85 22) scale(.8)"/>
+                <use href="#spark" transform="translate(17 74) scale(.55)"/>
+                <use href="#spark" transform="translate(13 20) scale(.4)"/>
+            </svg>
+        </button>
+    </template>
+    <template id="frozen-sheet">
+        <form class="frozen-form">
+            <div class="pack-overview">
+                <svg class="pack-pattern" viewBox="0 0 180 136" aria-hidden="true"><use href="#ice-lines"/></svg>
+                <div><strong id="pack-recipe"></strong><small id="pack-weight"></small></div>
+                <b data-pack-price></b>
+            </div>
+            <section aria-labelledby="frozen-heading">
+                <div class="pack-heading">
+                    <h2 id="frozen-heading">Compose ton pack</h2>
+                    <output id="frozen-count"></output>
+                </div>
+                <div id="frozen-progress" aria-hidden="true"></div>
+                <p id="frozen-help">Tu peux choisir plusieurs fois la même variété.</p>
+                <div id="frozen-portions"></div>
+            </section>
+            <p class="pack-status" role="status"></p>
+            <button type="submit" class="main-action-btn pack-submit" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg>
+                Ajouter au panier <span data-pack-price></span>
+            </button>
+        </form>
+    </template>
+
+    <template id="frozen-portion">
+        <label class="frozen-portion">
+            <span class="portion-no" aria-hidden="true"></span>
+            <span class="portion-content">
+                <small><span class="portion-weight"></span> <span class="portion-farm"></span></small>
+                <select required aria-describedby="frozen-help">
+                    <option value="">Choisir une variété</option>
+                </select>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+                <path d="M5 9l7 7 7-7"/>
+            </svg>
+        </label>
+    </template>
+
     <div id="page-product" class="page">
         <div class="page-header">
-            <button class="back-button">‹</button>
-            <span class="title" id="product-page-title"></span>
-            <button class="close-button">×</button>
+            <button class="back-button" aria-label="Retour">‹</button>
+            <span class="title" id="product-page-title" tabindex="-1"></span>
+            <button class="close-button" aria-label="Fermer">×</button>
         </div>
         <div class="page-content">
             <video class="product-video" poster="https://placehold.co/400x711/000000/ffffff?text=Video"
@@ -2209,7 +2694,7 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
     <div id="page-cart" class="page">
         <div class="page-header">
             <span class="title">Mon Panier</span>
-            <button class="close-button">×</button>
+            <button class="close-button" aria-label="Fermer">×</button>
         </div>
         <div class="page-content">
             <div id="cart-items-container">
@@ -2228,7 +2713,7 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
     <div id="page-confirmation" class="page">
         <div class="page-header">
             <span class="title">Détails de votre commande</span>
-            <button class="close-button">×</button>
+            <button class="close-button" aria-label="Fermer">×</button>
         </div>
         <div class="page-content">
             <div class="cart-summary">
@@ -2374,7 +2859,7 @@ body:has(#gift[open]),body:has(#og-captcha){overflow:hidden}
         <form method="dialog"><button>Découvrir la boutique</button></form>
     </dialog>
     <div id="notification-toast"></div>
-    <script src="script.js"></script>
+    <script src="script.js?v=og-frozen-20261230"></script>
 </body>
 
 </html>
