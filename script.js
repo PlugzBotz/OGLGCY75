@@ -1077,7 +1077,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // L'ordre de la liste définit aussi les nouveautés mises en avant dans les promos.
   const newIds = [
     "Le grappe fruit", "Chocolate", "Tropical Hashish",
-    "XPress Lemon Barado🍋✨", "Cayenne Sherbet⛽️🍦",
+    "XPress Lemon Barado🍋✨", "Cayenne Sherbet⛽️🍦", "Filtred",
   ];
 
   function addNewBadge(container, product) {
