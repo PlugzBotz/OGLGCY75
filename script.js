@@ -731,7 +731,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       products: [
           {
-          id: "Filtred ",
+          id: "Filtred",
           flag: "🇲🇦",
           name: "Filtred ⚜️",
           farm: "Frosted genetic 🇲🇦",
